@@ -96,6 +96,16 @@ if(BUILD_STATIC_LIBS)
     message(STATUS "Building static library: fronius_static")
 endif()
 
+# --- Tests ---
+# Off by default: packaging and cross builds must not need a test framework.
+# Enable with -DBUILD_TESTING=ON, then run `ctest --output-on-failure`.
+option(BUILD_TESTING "Build the libfronius test suite" OFF)
+
+if(BUILD_TESTING)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
+
 # --- Install library and headers ---
 # Install headers under include/fronius so consumers can #include <fronius/...>
 install(
