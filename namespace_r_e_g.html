@@ -113,7 +113,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:a067ce7f33906ae4f8feeac18a5ea5c33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Proprietary device-type identifier.  <br /></td></tr>
 <tr class="separator:a067ce7f33906ae4f8feeac18a5ea5c33"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a19000b5ba9b2744854bcef3a55191550" id="r_a19000b5ba9b2744854bcef3a55191550"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="struct_register.html">Register</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_r_e_g.html#a19000b5ba9b2744854bcef3a55191550">SN</a> (20487, 2, <a class="el" href="struct_register.html#ae15379f39ed468afb25f0d3c367b7fe4a17266551181f69a1b4a3ad5c9e270afc">Register::Type::UINT32</a>)</td></tr>
-<tr class="memdesc:a19000b5ba9b2744854bcef3a55191550"><td class="mdescLeft">&#160;</td><td class="mdescRight">Device serial number.  <br /></td></tr>
+<tr class="memdesc:a19000b5ba9b2744854bcef3a55191550"><td class="mdescLeft">&#160;</td><td class="mdescRight">Device serial number, as printed on the meter's barcode label.  <br /></td></tr>
 <tr class="separator:a19000b5ba9b2744854bcef3a55191550"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a114a5fbe6bd491132b31454b07ef25c8" id="r_a114a5fbe6bd491132b31454b07ef25c8"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="struct_register.html">Register</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_r_e_g.html#a114a5fbe6bd491132b31454b07ef25c8">FWVER</a> (770, 1, <a class="el" href="struct_register.html#ae15379f39ed468afb25f0d3c367b7fe4a48d8f1a723d44ff4a87db1bb6c551c62">Register::Type::UINT16</a>)</td></tr>
 <tr class="memdesc:a114a5fbe6bd491132b31454b07ef25c8"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_meter.html" title="Represents a Fronius Modbus-compatible power meter.">Meter</a> firmware version code.  <br /></td></tr>
@@ -294,9 +294,8 @@ constexpr double&#160;</td><td class="memItemRight" valign="bottom"><b>VA_SF</b>
 constexpr double&#160;</td><td class="memItemRight" valign="bottom"><b>VAR_SF</b> = 0.1</td></tr>
 <tr class="memdesc:a74d1a01562608ec3b444af18c01c7e14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reactive power scale factor. <br /></td></tr>
 <tr class="separator:a74d1a01562608ec3b444af18c01c7e14"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a275e39535dc0e8c88af59625cc40a0a0" id="r_a275e39535dc0e8c88af59625cc40a0a0"><td class="memItemLeft" align="right" valign="top"><a id="a275e39535dc0e8c88af59625cc40a0a0" name="a275e39535dc0e8c88af59625cc40a0a0"></a>
-constexpr double&#160;</td><td class="memItemRight" valign="bottom"><b>PF_SF</b> = 0.1</td></tr>
-<tr class="memdesc:a275e39535dc0e8c88af59625cc40a0a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Power factor scale factor. <br /></td></tr>
+<tr class="memitem:a275e39535dc0e8c88af59625cc40a0a0" id="r_a275e39535dc0e8c88af59625cc40a0a0"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_r_e_g.html#a275e39535dc0e8c88af59625cc40a0a0">PF_SF</a> = 0.1</td></tr>
+<tr class="memdesc:a275e39535dc0e8c88af59625cc40a0a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Power factor scale factor.  <br /></td></tr>
 <tr class="separator:a275e39535dc0e8c88af59625cc40a0a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae2f523d53b92a35824977f0ce5497e97" id="r_ae2f523d53b92a35824977f0ce5497e97"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_r_e_g.html#ae2f523d53b92a35824977f0ce5497e97">TOT_SF</a> = 1.0</td></tr>
 <tr class="memdesc:ae2f523d53b92a35824977f0ce5497e97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reserved scale factor for the energy-pair sum.  <br /></td></tr>
@@ -528,8 +527,13 @@ constexpr double&#160;</td><td class="memItemRight" valign="bottom"><b>PF_SF</b>
 </table>
 </div><div class="memdoc">
 
-<p>Device serial number. </p>
-<p>Two consecutive registers; read as a 32-bit unsigned integer (decimal). Word order is LSW first, as for every 32-bit value in this map. </p>
+<p>Device serial number, as printed on the meter's barcode label. </p>
+<p>Two consecutive registers; read as a 32-bit unsigned integer (decimal). Word order is LSW first, as for every 32-bit value in this map.</p>
+<p>This address is not described by the Carlo Gavazzi EM/ET300 protocol document that the rest of this map derives from. That document places a serial number at 0x5000-0x5006 (seven UINT16 registers, one ASCII character in the LSB of each); on the TS 65A-3 those registers still hold the original pre-Fronius value, which does not match the label and must not be used. The address below was verified against the printed barcode on the physical device.</p>
+<dl class="section note"><dt>Note</dt><dd>The inverter's SunSpec proxy and web interface decode this same register pair MSW first, so the serial they report is the word-swapped rendering of the value read here. Words 0x08EC, 0x05B1 decode to 95488236 (matching the label) but are reported by the proxy as<ol type="1">
+<li>Correlating an RTU-discovered meter with a TCP-discovered one therefore requires swapping the words on one side before comparing. Observed on meter firmware 1.5 with Datamanager 3.34.1-5. </li>
+</ol>
+</dd></dl>
 
 </div>
 </div>
@@ -580,6 +584,35 @@ constexpr double&#160;</td><td class="memItemRight" valign="bottom"><b>PF_SF</b>
 </div>
 </div>
 <h2 class="groupheader">Variable Documentation</h2>
+<a id="a275e39535dc0e8c88af59625cc40a0a0" name="a275e39535dc0e8c88af59625cc40a0a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a275e39535dc0e8c88af59625cc40a0a0">&#9670;&#160;</a></span>PF_SF</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr double REG::PF_SF = 0.1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Power factor scale factor. </p>
+<p>Deliberately not the value implied by the source protocol document. The Carlo Gavazzi EM/ET300 document specifies these registers as PF*1000, so the raw value denotes a dimensionless fraction and the literal scale factor would be 0.001. The factor below folds an additional x100 into that conversion so this map reports percent, matching the SunSpec meter models (<code><a class="el" href="namespace_m20_x.html" title="SunSpec meter model — integer + scale factor variant (201–203).">M20X</a></code>, <code><a class="el" href="namespace_m21_x.html" title="SunSpec meter model — float variant (211–213).">M21X</a></code>) where power factor is expressed in percent. Both device paths therefore yield the same number for the same physical quantity.</p>
+<p>Verified on hardware: at one idle sample this map returned raw 377 on phase A (37.7 %) while the inverter's SunSpec proxy reported 37 for the same phase.</p>
+<dl class="section note"><dt>Note</dt><dd>This map has 0.1 % resolution. The SunSpec path is coarser: the meter reports <code>PF_SF</code> = 0 there, giving whole percent. Prefer this map where power factor precision matters.</dd>
+<dd>
+Power factor here is P/(V*I), the true power factor, whereas the apparent power registers hold sqrt(P^2 + Q^2), the displacement apparent power. The two definitions coincide only for an undistorted load, so <code>PF</code> must not be cross-checked against <code>W / VA</code>; on a lightly loaded phase the two have been observed to differ by 0.28. </dd></dl>
+
+</div>
+</div>
 <a id="ae2f523d53b92a35824977f0ce5497e97" name="ae2f523d53b92a35824977f0ce5497e97"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae2f523d53b92a35824977f0ce5497e97">&#9670;&#160;</a></span>TOT_SF</h2>
 
