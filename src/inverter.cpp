@@ -8,6 +8,7 @@
 #include <array>
 #include <cerrno>
 #include <expected>
+#include <limits>
 #include <optional>
 #include <sstream>
 #include <vector>
@@ -230,6 +231,13 @@ std::expected<double, ModbusError> Inverter::getAcEnergy() const {
                             : getModbusDouble(regs_, I10X::WH, I10X::WH_SF);
 }
 
+bool Inverter::isNotImplemented(const Register &reg) const {
+  // Model 160 keeps integer registers in both register models, so the marker
+  // is the uint16 one even when the float map is active.
+  const int offset = useFloatRegisters_ ? I160::FLOAT_OFFSET : 0;
+  return regs_[reg.ADDR + offset] == 0xFFFF;
+}
+
 std::expected<double, ModbusError>
 Inverter::getDcCurrent(FroniusTypes::Input input) const {
   switch (input) {
@@ -237,12 +245,16 @@ Inverter::getDcCurrent(FroniusTypes::Input input) const {
     return useFloatRegisters_ ? getModbusDouble(regs_, I11X::DCA)
                               : getModbusDouble(regs_, I10X::DCA, I10X::DCA_SF);
   case FroniusTypes::Input::A:
+    if (isNotImplemented(I160::DCA_1))
+      return std::numeric_limits<double>::quiet_NaN();
     return useFloatRegisters_
                ? getModbusDouble(regs_,
                                  I160::DCA_1.withOffset(I160::FLOAT_OFFSET),
                                  I160::DCA_SF.withOffset(I160::FLOAT_OFFSET))
                : getModbusDouble(regs_, I160::DCA_1, I160::DCA_SF);
   case FroniusTypes::Input::B:
+    if (isNotImplemented(I160::DCA_2))
+      return std::numeric_limits<double>::quiet_NaN();
     return useFloatRegisters_
                ? getModbusDouble(regs_,
                                  I160::DCA_2.withOffset(I160::FLOAT_OFFSET),
@@ -262,12 +274,16 @@ Inverter::getDcVoltage(FroniusTypes::Input input) const {
     return useFloatRegisters_ ? getModbusDouble(regs_, I11X::DCV)
                               : getModbusDouble(regs_, I10X::DCV, I10X::DCV_SF);
   case FroniusTypes::Input::A:
+    if (isNotImplemented(I160::DCV_1))
+      return std::numeric_limits<double>::quiet_NaN();
     return useFloatRegisters_
                ? getModbusDouble(regs_,
                                  I160::DCV_1.withOffset(I160::FLOAT_OFFSET),
                                  I160::DCV_SF.withOffset(I160::FLOAT_OFFSET))
                : getModbusDouble(regs_, I160::DCV_1, I160::DCV_SF);
   case FroniusTypes::Input::B:
+    if (isNotImplemented(I160::DCV_2))
+      return std::numeric_limits<double>::quiet_NaN();
     return useFloatRegisters_
                ? getModbusDouble(regs_,
                                  I160::DCV_2.withOffset(I160::FLOAT_OFFSET),
@@ -287,12 +303,16 @@ Inverter::getDcPower(FroniusTypes::Input input) const {
     return useFloatRegisters_ ? getModbusDouble(regs_, I11X::DCW)
                               : getModbusDouble(regs_, I10X::DCW, I10X::DCW_SF);
   case FroniusTypes::Input::A:
+    if (isNotImplemented(I160::DCW_1))
+      return std::numeric_limits<double>::quiet_NaN();
     return useFloatRegisters_
                ? getModbusDouble(regs_,
                                  I160::DCW_1.withOffset(I160::FLOAT_OFFSET),
                                  I160::DCW_SF.withOffset(I160::FLOAT_OFFSET))
                : getModbusDouble(regs_, I160::DCW_1, I160::DCW_SF);
   case FroniusTypes::Input::B:
+    if (isNotImplemented(I160::DCW_2))
+      return std::numeric_limits<double>::quiet_NaN();
     return useFloatRegisters_
                ? getModbusDouble(regs_,
                                  I160::DCW_2.withOffset(I160::FLOAT_OFFSET),
