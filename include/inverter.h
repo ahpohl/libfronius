@@ -171,6 +171,8 @@ public:
   /**
    * @brief Get DC power for a specific input string in watts.
    * @param input `TOTAL`, `A`, or `B`.
+   * @return For `A` and `B`, quiet NaN if the register reads `0xFFFF`
+   *         (not implemented).
    */
   std::expected<double, ModbusError>
   getDcPower(FroniusTypes::Input input) const;
@@ -178,6 +180,8 @@ public:
   /**
    * @brief Get DC current for a specific input string in amperes.
    * @param input `TOTAL`, `A`, or `B`.
+   * @return For `A` and `B`, quiet NaN if the register reads `0xFFFF`
+   *         (not implemented).
    */
   std::expected<double, ModbusError>
   getDcCurrent(FroniusTypes::Input input) const;
@@ -185,6 +189,8 @@ public:
   /**
    * @brief Get DC voltage for a specific input string in volts.
    * @param input `TOTAL`, `A`, or `B`.
+   * @return For `A` and `B`, quiet NaN if the register reads `0xFFFF`
+   *         (not implemented).
    */
   std::expected<double, ModbusError>
   getDcVoltage(FroniusTypes::Input input) const;
@@ -293,6 +299,18 @@ private:
    * vs. float) and storage variant (hybrid vs. non-hybrid).
    */
   std::expected<void, ModbusError> validateEndRegisters();
+
+  /**
+   * @brief True if a register of block I160 reads `0xFFFF`, the SunSpec
+   *        "not implemented" marker for uint16.
+   *
+   * A Primo shows it intermittently while awake but not feeding in. Each
+   * register is judged on its own: what the firmware means by the values next
+   * to a marked one is not documented, so they are passed on as read.
+   *
+   * @param reg Register as defined for the integer model.
+   */
+  bool isNotImplemented(const Register &reg) const;
 
   /**
    * @brief Build a Transaction targeting this device's slave ID and timeouts.
