@@ -1,9 +1,9 @@
 var searchData=
 [
   ['onbusconnect_5f_0',['onBusConnect_',['../class_fronius_bus.html#acd3a4582030efee53136fccbc6d90e6f',1,'FroniusBus']]],
-  ['onbusconnected_1',['onbusconnected',['../class_fronius_device.html#aa1ef7f63e960f9c6e502c9ff4248eb59',1,'FroniusDevice::onBusConnected()'],['../class_inverter.html#a60ef605eb58d502cbc67564592c3f791',1,'Inverter::onBusConnected()'],['../class_meter.html#a14c7526fe78826d08c132cfafbccc2ac',1,'Meter::onBusConnected()']]],
+  ['onbusconnected_1',['onBusConnected',['../class_fronius_device.html#aa1ef7f63e960f9c6e502c9ff4248eb59',1,'FroniusDevice::onBusConnected()'],['../class_inverter.html#a60ef605eb58d502cbc67564592c3f791',1,'Inverter::onBusConnected()'],['../class_meter.html#a14c7526fe78826d08c132cfafbccc2ac',1,'Meter::onBusConnected()']]],
   ['onbusdisconnect_5f_2',['onBusDisconnect_',['../class_fronius_bus.html#ad0b5cac84fce66f19d4a89c1b29cb983',1,'FroniusBus']]],
-  ['onbusdisconnected_3',['onbusdisconnected',['../class_fronius_device.html#a3afffc0dc5a7eba305c5ebddff7e079a',1,'FroniusDevice::onBusDisconnected()'],['../class_inverter.html#a223965b76d7907a4d3cfe2246724ff25',1,'Inverter::onBusDisconnected()'],['../class_meter.html#adf526c8bbc4a9a05fdcb0348d7fa8f2b',1,'Meter::onBusDisconnected()']]],
+  ['onbusdisconnected_3',['onBusDisconnected',['../class_fronius_device.html#a3afffc0dc5a7eba305c5ebddff7e079a',1,'FroniusDevice::onBusDisconnected()'],['../class_inverter.html#a223965b76d7907a4d3cfe2246724ff25',1,'Inverter::onBusDisconnected()'],['../class_meter.html#adf526c8bbc4a9a05fdcb0348d7fa8f2b',1,'Meter::onBusDisconnected()']]],
   ['onbuserror_5f_4',['onBusError_',['../class_fronius_bus.html#a71da9625212de961ce75559c0da3972d',1,'FroniusBus']]],
   ['onbuslog_5f_5',['onBusLog_',['../class_fronius_bus.html#a51076d2f6c93b122ff4c2274604e2641',1,'FroniusBus']]],
   ['onbusretry_5f_6',['onBusRetry_',['../class_fronius_bus.html#af53ecff08afa3fa42ec063f24836bfd6',1,'FroniusBus']]],

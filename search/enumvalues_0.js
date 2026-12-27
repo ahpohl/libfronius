@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['a_0',['a',['../struct_fronius_types.html#a5318e1afe8a8b5a72977df4deb9bee0ba7fc56270e7a70fa81a5935b72eacbe29',1,'FroniusTypes::A'],['../struct_fronius_types.html#a62058489a09a820de5c9e68c7c6db9d4a7fc56270e7a70fa81a5935b72eacbe29',1,'FroniusTypes::A']]],
+  ['a_0',['A',['../struct_fronius_types.html#a62058489a09a820de5c9e68c7c6db9d4a7fc56270e7a70fa81a5935b72eacbe29',1,'FroniusTypes::A'],['../struct_fronius_types.html#a5318e1afe8a8b5a72977df4deb9bee0ba7fc56270e7a70fa81a5935b72eacbe29',1,'FroniusTypes::A']]],
   ['ab_1',['AB',['../struct_fronius_types.html#a62058489a09a820de5c9e68c7c6db9d4ab86fc6b051f63d73de262d4c34e3a0a9',1,'FroniusTypes']]],
   ['ac_5fovercurrent_2',['AC_OVERCURRENT',['../struct_fronius_types.html#a8e5073aa91d91d9443e4101cf2117f01a4078878284caba48666795bd6c3ff2ec',1,'FroniusTypes']]],
   ['ac_5fpolarity_5freversed_3',['AC_POLARITY_REVERSED',['../struct_fronius_types.html#a7cbd6dd6f60e3350fb871a6345ee14cfa9fe807b8c4c01060dee4d56d9d5f57b2',1,'FroniusTypes']]],

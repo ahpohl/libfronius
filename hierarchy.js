@@ -1,6 +1,6 @@
 var hierarchy =
 [
-    [ "FroniusBus::CallbackEntry< F >", "struct_fronius_bus_1_1_callback_entry.html", null ],
+    [ "FroniusBus::CallbackEntry&lt; F &gt;", "struct_fronius_bus_1_1_callback_entry.html", null ],
     [ "std::enable_shared_from_this", null, [
       [ "FroniusDevice", "class_fronius_device.html", [
         [ "Inverter", "class_inverter.html", null ],

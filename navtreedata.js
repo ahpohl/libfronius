@@ -53,11 +53,11 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"inverter__registers_8h.html#a41bf229fdf6028463f897ca30e86bd74",
-"meter__registers_8h.html#a9b5ca80d72b68e8ffdbd2ee601822a30",
-"namespace_i124.html#aa8f322824e47b3dcda64f36d7191ba1d",
-"namespacemembers_s.html"
+"namespace_i10_x.html#a68b2a8d7476bc1a7fba4eb61cea8c573",
+"namespace_m21_x.html#a4d0a040c647eeb6cb93934c3c409c9b0",
+"struct_fronius_types.html#a8e5073aa91d91d9443e4101cf2117f01ab0c9cc2c375725eeb16597594a24e679"
 ];
 
-var SYNCONMSG = 'click to disable panel synchronisation';
-var SYNCOFFMSG = 'click to enable panel synchronisation';
+var SYNCONMSG = 'click to disable panel synchronization';
+var SYNCOFFMSG = 'click to enable panel synchronization';
+var LISTOFALLMEMBERS = 'List of all members';

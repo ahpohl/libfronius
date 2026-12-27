@@ -1,10 +1,7 @@
 var struct_fronius_types =
 [
     [ "RemoteEndpoint", "struct_fronius_types_1_1_remote_endpoint.html", "struct_fronius_types_1_1_remote_endpoint" ],
-    [ "EnergyDirection", "struct_fronius_types.html#afdaae03adccb2a01a6bedfe28da8877f", [
-      [ "IMPORT", "struct_fronius_types.html#afdaae03adccb2a01a6bedfe28da8877fad9c89e6459f4fbd0b03b5bc093e87919", null ],
-      [ "EXPORT", "struct_fronius_types.html#afdaae03adccb2a01a6bedfe28da8877fa0ceefc7f4aa071a30dd85c5b5bd14852", null ]
-    ] ],
+    [ "EnergyDirection", "struct_fronius_types.html#afdaae03adccb2a01a6bedfe28da8877f", null ],
     [ "Event_1", "struct_fronius_types.html#a8e5073aa91d91d9443e4101cf2117f01", [
       [ "INSULATION_FAULT", "struct_fronius_types.html#a8e5073aa91d91d9443e4101cf2117f01a7dff71a68cd79c7b740627b45ffa508b", null ],
       [ "GRID_ERROR", "struct_fronius_types.html#a8e5073aa91d91d9443e4101cf2117f01abae85e92303970d0b8e497100d994099", null ],

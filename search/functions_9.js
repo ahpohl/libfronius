@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['maketransaction_0',['maketransaction',['../class_inverter.html#a42820b6c8d03901705dc00619a96c029',1,'Inverter::makeTransaction()'],['../class_meter.html#abc12d2212d2937acb59962c961335d70',1,'Meter::makeTransaction()']]],
+  ['maketransaction_0',['makeTransaction',['../class_inverter.html#a42820b6c8d03901705dc00619a96c029',1,'Inverter::makeTransaction()'],['../class_meter.html#abc12d2212d2937acb59962c961335d70',1,'Meter::makeTransaction()']]],
   ['maxcharte_1',['MAXCHARTE',['../namespace_i120.html#a5907eaf4de82d9f58e6b13184a8ea751',1,'I120']]],
   ['maxcharte_5fsf_2',['MAXCHARTE_SF',['../namespace_i120.html#af6004f4f27bc8753061a49b32b60aa7c',1,'I120']]],
   ['maxdischarte_3',['MAXDISCHARTE',['../namespace_i120.html#a0ab6c776a1f654e15727cfec59ec48bf',1,'I120']]],
