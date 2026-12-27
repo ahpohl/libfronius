@@ -301,6 +301,15 @@ private:
   std::expected<void, ModbusError> validateEndRegisters();
 
   /**
+   * @brief Raise `inputs_` to 2 once the second DC input shows its name.
+   *
+   * A Primo that has just woken up may not name its second input yet, so a
+   * missing name does not prove a single-input inverter. The count therefore
+   * only ever rises while the transport stays up. Reads `regs_` only.
+   */
+  void updateInputCount();
+
+  /**
    * @brief True if a register of block I160 reads `0xFFFF`, the SunSpec
    *        "not implemented" marker for uint16.
    *
