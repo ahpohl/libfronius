@@ -5,12 +5,14 @@
 #include "inverter_registers.h"
 #include "modbus_error.h"
 #include "modbus_utils.h"
+#include <algorithm>
 #include <array>
 #include <cerrno>
 #include <expected>
 #include <limits>
 #include <optional>
 #include <sstream>
+#include <string>
 #include <vector>
 
 /* -------------------------------------------------------------------------
@@ -26,10 +28,11 @@ Inverter::Inverter(std::shared_ptr<FroniusBus> bus,
    ------------------------------------------------------------------------- */
 
 void Inverter::onBusConnected() {
-  // Reset all state from any previous connection cycle
+  // Reset all state from any previous connection cycle, except inputs_: this
+  // also runs when the device merely answers again on an open transport, and
+  // it is still the same inverter then. See updateInputCount().
   useFloatRegisters_ = false;
   id_ = 0;
-  inputs_ = 0;
   hybrid_ = false;
 
   if (auto res = validateDevice(); !res) {
@@ -101,6 +104,10 @@ std::expected<void, ModbusError> Inverter::fetchInverterRegisters() {
     setUnavailable();
     return reportError<void>(std::unexpected(res.error()));
   }
+
+  // The block just read includes the input names, so an undercount from
+  // validation corrects itself here without extra bus traffic.
+  updateInputCount();
 
   return {};
 }
@@ -548,18 +555,28 @@ std::expected<void, ModbusError> Inverter::validateMultiMpptRegisters() {
         "received {}, expected {}",
         regs_[idReg.ADDR + idReg.NB], I160::SIZE)));
 
-  // Determine number of inputs from the second input string name
-  const auto inputReg = useFloatRegisters_
-                            ? I160::IDSTR_2.withOffset(I160::FLOAT_OFFSET)
-                            : I160::IDSTR_2;
-
-  auto inputStr = getModbusString(regs_, inputReg);
-  if (!inputStr)
-    return reportError<void>(std::unexpected(inputStr.error()));
-
-  inputs_ = (*inputStr == "String 2") ? 2 : 1;
+  updateInputCount();
 
   return {};
+}
+
+void Inverter::updateInputCount() {
+  const auto reg = useFloatRegisters_
+                       ? I160::IDSTR_2.withOffset(I160::FLOAT_OFFSET)
+                       : I160::IDSTR_2;
+
+  // Not getModbusString(): it reports an unprintable name as a device error,
+  // but here a name that is not readable yet is an expected state.
+  std::string name;
+  for (int i = 0; i < reg.NB; ++i) {
+    const uint16_t word = regs_[reg.ADDR + i];
+    for (const char c :
+         {static_cast<char>(word >> 8), static_cast<char>(word & 0xFF)})
+      if (c != '\0')
+        name.push_back(c);
+  }
+
+  inputs_ = (name == "String 2") ? 2 : std::max(inputs_, 1);
 }
 
 std::expected<void, ModbusError> Inverter::validateStorageRegisters() {
