@@ -30,6 +30,7 @@ set(TEST_SOURCES
     test_modbus_error.cpp
     test_modbus_config.cpp
     test_register_decode.cpp
+    test_inverter_inputs.cpp
 )
 
 add_executable(fronius_tests ${TEST_SOURCES})
